@@ -1,0 +1,1531 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Micro Center - Выездной ремонт компьютеров и ноутбуков в СПб</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            lightBg: '#F7F7F8',
+            lightCard: '#FFFFFF',
+            lightPill: '#ECECEF',
+            lightText: '#111111',
+            lightSub: '#66666A',
+            darkBg: '#0B0B0D',
+            darkCard: '#141418',
+            darkPill: '#1E1E24',
+            darkBorder: '#26262E',
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(0, 0, 0, 0.04)',
+            card: '0 4px 20px rgba(0, 0, 0, 0.03)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(120, 120, 130, 0.35);
+      border-radius: 9999px;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-lightBg text-lightText dark:bg-darkBg dark:text-zinc-100 transition-colors duration-200 antialiased selection:bg-black selection:text-white dark:selection:bg-white dark:selection:text-black">
+
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-lightBg/85 dark:bg-darkBg/85 border-b border-black/[0.05] dark:border-white/[0.07]">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-18 sm:h-22 py-2 flex items-center justify-between gap-3">
+      <a href="#" aria-label="Micro Center -- на главную" class="inline-flex items-center group focus:outline-none">
+        <svg class="h-9 sm:h-11 w-auto text-[#111111] dark:text-white transition-colors duration-200" viewBox="0 0 280 56" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="31" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="37" letter-spacing="1.5" transform="scale(1.18, 0.92)">MICRO</text>
+          <text x="2" y="53" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="15.5" letter-spacing="14.2" transform="scale(1.12, 0.96)">CENTER</text>
+        </svg>
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-2.5">
+        <button
+          id="themeToggleBtn"
+          type="button"
+          aria-label="Переключить тему"
+          title="Переключить светлую/тёмную тему"
+          class="w-10 h-10 rounded-full bg-lightPill dark:bg-darkPill text-lightText dark:text-zinc-100 flex items-center justify-center hover:opacity-85 active:scale-95 transition cursor-pointer"
+        >
+          <svg id="moonIcon" class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3a7 7 0 009.79 9.79z" />
+          </svg>
+          <svg id="sunIcon" class="w-4 h-4 hidden pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="4" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+          </svg>
+        </button>
+
+        <button
+          id="menuToggleBtn"
+          type="button"
+          aria-label="Открыть меню навигации"
+          aria-expanded="false"
+          class="w-10 h-10 rounded-full bg-lightPill dark:bg-darkPill text-lightText dark:text-zinc-100 flex items-center justify-center hover:opacity-85 active:scale-95 transition cursor-pointer"
+        >
+          <svg id="burgerIcon" class="w-4 h-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="closeMenuIcon" class="w-4 h-4 hidden pointer-events-none" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="navMenuPanel" class="hidden border-t border-black/[0.05] dark:border-white/[0.07] bg-lightBg/95 dark:bg-darkBg/95 backdrop-blur-md">
+      <nav class="max-w-3xl mx-auto px-5 sm:px-8 py-4 flex flex-col gap-1.5 text-sm font-medium">
+        <a href="#services" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Услуги мастера</a>
+        <a href="#process" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Как мы работаем</a>
+        <a href="#pricing" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Честные цены</a>
+        <a href="#booking" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Оставить заявку</a>
+        <a href="#reviews" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Отзывы клиентов</a>
+        <a href="#contacts" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Контакты</a>
+        <a href="#privacy" class="nav-link px-3.5 py-2.5 rounded-2xl hover:bg-lightPill dark:hover:bg-darkPill transition">Политика конфиденциальности</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 sm:px-8">
+
+    <!-- ==================== ГЛАВНЫЙ ЭКРАН (HERO) ==================== -->
+    <section class="pt-9 pb-14 sm:pt-12 sm:pb-16">
+      <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-lightPill dark:bg-darkPill text-[11px] sm:text-xs font-semibold tracking-[0.06em] uppercase text-lightSub dark:text-zinc-400 mb-6">
+        ВЫЕЗДНОЙ РЕМОНТ В СПБ · ЧЕСТНЫЕ НИЗКИЕ ЦЕНЫ
+      </div>
+
+      <h1 class="text-[36px] sm:text-[52px] leading-[1.08] font-extrabold tracking-[-0.03em] text-lightText dark:text-white mb-5">
+        Micro Center - мастер приедет и решит проблему
+      </h1>
+
+      <p class="text-[16px] sm:text-[18px] leading-[1.58] text-lightSub dark:text-zinc-400 max-w-2xl mb-8">
+        Нас выбирают за профессиональный подход, честные цены, отсутствие скрытых платежей, качественные комплектующие и бережное отношение к технике. Экономим ваше время и возвращаем устройствам полноценную работоспособность. Micro Center -- надёжный сервис который выбирают
+      </p>
+
+      <div class="flex flex-col gap-3 max-w-md">
+        <a
+          href="#booking"
+          class="w-full py-4 px-6 rounded-[18px] bg-[#111111] hover:bg-[#222222] dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-[#111111] font-semibold text-[16px] flex items-center justify-center gap-2.5 shadow-soft active:scale-[0.99] transition"
+        >
+          <span>Вызвать мастера</span>
+          <span aria-hidden="true" class="text-lg leading-none">→</span>
+        </a>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a
+            href="tel:+79941102376"
+            data-phone-link="+79941102376"
+            class="w-full py-3.5 px-4 rounded-[18px] bg-white hover:bg-zinc-50 dark:bg-darkCard dark:hover:bg-[#1b1b21] text-lightText dark:text-white font-semibold text-sm sm:text-[15px] border border-black/[0.08] dark:border-darkBorder shadow-card active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+            </svg>
+            <span>8 994 110-23-76</span>
+          </a>
+
+          <a
+            href="https://t.me/bytefix_spb"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-3.5 px-4 rounded-[18px] bg-white hover:bg-zinc-50 dark:bg-darkCard dark:hover:bg-[#1b1b21] text-lightText dark:text-white font-semibold text-sm sm:text-[15px] border border-black/[0.08] dark:border-darkBorder shadow-card active:scale-[0.99] transition flex items-center justify-center gap-2"
+          >
+            <svg class="w-4 h-4 shrink-0 pointer-events-none" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span>Telegram @bytefix_spb</span>
+          </a>
+        </div>
+
+        <div data-phone-toast class="hidden text-center text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          Номер скопирован в буфер обмена
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== УСЛУГИ ВЫЕЗДНОГО МАСТЕРА ==================== -->
+    <section id="services" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="mb-7">
+        <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Услуги</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">Что чиним на выезде</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card">
+          <div class="w-10 h-10 rounded-2xl bg-lightPill dark:bg-darkPill flex items-center justify-center mb-4 text-base font-bold">01</div>
+          <h3 class="text-base sm:text-lg font-bold mb-1.5">Диагностика и запуск ПК</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400 leading-relaxed">
+            Не включается, перезагружается или зависает на логотипе -- находим неисправность на месте и запускаем систему.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card">
+          <div class="w-10 h-10 rounded-2xl bg-lightPill dark:bg-darkPill flex items-center justify-center mb-4 text-base font-bold">02</div>
+          <h3 class="text-base sm:text-lg font-bold mb-1.5">Очистка от пыли и термопаста</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400 leading-relaxed">
+            Устраняем перегрев, шум кулеров и троттлинг в играх и тяжёлых программах с заменой термоинтерфейса.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card">
+          <div class="w-10 h-10 rounded-2xl bg-lightPill dark:bg-darkPill flex items-center justify-center mb-4 text-base font-bold">03</div>
+          <h3 class="text-base sm:text-lg font-bold mb-1.5">Windows, драйверы и софт</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400 leading-relaxed">
+            Чистая установка ОС с сохранением важных данных, настройка драйверов, офисных программ и антивирусной защиты.
+          </p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card">
+          <div class="w-10 h-10 rounded-2xl bg-lightPill dark:bg-darkPill flex items-center justify-center mb-4 text-base font-bold">04</div>
+          <h3 class="text-base sm:text-lg font-bold mb-1.5">Апгрейд и замена комплектующих</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400 leading-relaxed">
+            Ускорим ноутбук или системный блок установкой NVMe SSD, добавлением оперативной памяти или заменой БП.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4 ЭТАПА РАБОТЫ ==================== -->
+    <section id="process" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="mb-7">
+        <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Процесс</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">4 простых шага</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder">
+          <div class="text-xs font-bold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">Шаг 1</div>
+          <h3 class="text-base font-bold mb-1">Оставляете заявку или звонок</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400">Указываете станцию метро, модель устройства, проблему и удобное время.</p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder">
+          <div class="text-xs font-bold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">Шаг 2</div>
+          <h3 class="text-base font-bold mb-1">Мастер приезжает к вам</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400">Приезжаем домой или в офис в СПб с нужными инструментами и комплектующими.</p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder">
+          <div class="text-xs font-bold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">Шаг 3</div>
+          <h3 class="text-base font-bold mb-1">Честная цена до начала работ</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400">Озвучиваем точную невысокую стоимость после диагностики -- без накруток и скрытых доплат.</p>
+        </div>
+
+        <div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder">
+          <div class="text-xs font-bold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">Шаг 4</div>
+          <h3 class="text-base font-bold mb-1">Проверка и гарантия</h3>
+          <p class="text-sm text-lightSub dark:text-zinc-400">Тестируем компьютер при вас и выдаём гарантию на выполненные работы.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПРАЙС-ЛИСТ ==================== -->
+    <section id="pricing" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="mb-7">
+        <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Честные низкие цены</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">Прайс-лист на выезде</h2>
+        <p class="text-xs sm:text-sm text-lightSub dark:text-zinc-400 mt-1.5">
+          Фиксируем стоимость до старта работ. Платите только за то, что действительно нужно вашему компьютеру.
+        </p>
+      </div>
+
+      <div class="rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder divide-y divide-black/[0.06] dark:divide-darkBorder overflow-hidden shadow-card">
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-sm sm:text-base">Выезд мастера и диагностика</div>
+            <div class="text-xs sm:text-sm text-lightSub dark:text-zinc-400">Бесплатно при продолжении ремонта</div>
+          </div>
+          <div class="font-bold text-sm sm:text-base whitespace-nowrap">от 500 ₽</div>
+        </div>
+
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-sm sm:text-base">Чистка от пыли и замена термопасты</div>
+            <div class="text-xs sm:text-sm text-lightSub dark:text-zinc-400">Ноутбук или системный блок ПК</div>
+          </div>
+          <div class="font-bold text-sm sm:text-base whitespace-nowrap">от 1 400 ₽</div>
+        </div>
+
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-sm sm:text-base">Установка Windows, драйверов и программ</div>
+            <div class="text-xs sm:text-sm text-lightSub dark:text-zinc-400">Настройка под ключ и сохранение файлов</div>
+          </div>
+          <div class="font-bold text-sm sm:text-base whitespace-nowrap">от 1 200 ₽</div>
+        </div>
+
+        <div class="p-5 flex items-center justify-between gap-4">
+          <div>
+            <div class="font-semibold text-sm sm:text-base">Апгрейд SSD / ОЗУ и настройка сети</div>
+            <div class="text-xs sm:text-sm text-lightSub dark:text-zinc-400">Ускорение работы и настройка Wi-Fi роутера</div>
+          </div>
+          <div class="font-bold text-sm sm:text-base whitespace-nowrap">от 900 ₽</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ФОРМА ЗАЯВКИ НА ВЫЕЗД МАСТЕРА ==================== -->
+    <section id="booking" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="mb-7">
+        <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Онлайн-запись · Санкт-Петербург</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">Оставить заявку на выезд</h2>
+        <p class="text-sm sm:text-base text-lightSub dark:text-zinc-400 mt-1.5">
+          Заполните данные, выберите станцию метро и удобное время звонка.
+        </p>
+      </div>
+
+      <form id="repairLeadForm" class="p-5 sm:p-7 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.06] dark:border-darkBorder shadow-soft space-y-5" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="leadName" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">
+              Ваше имя *
+            </label>
+            <input
+              id="leadName"
+              name="name"
+              type="text"
+              required
+              placeholder="Например, Алексей"
+              class="w-full px-4 py-3.5 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25 transition"
+            />
+          </div>
+
+          <div>
+            <label for="leadPhone" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">
+              Номер телефона *
+            </label>
+            <input
+              id="leadPhone"
+              name="phone"
+              type="tel"
+              required
+              inputmode="tel"
+              placeholder="+7 (994) 110-23-76"
+              class="w-full px-4 py-3.5 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25 transition"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="leadMetro" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">
+              Станция метро *
+            </label>
+            <input
+              id="leadMetro"
+              name="metro"
+              type="text"
+              list="spbMetroList"
+              required
+              autocomplete="off"
+              placeholder="Начните вводить, например: Московская"
+              class="w-full px-4 py-3.5 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25 transition"
+            />
+            <datalist id="spbMetroList"></datalist>
+          </div>
+
+          <div>
+            <label for="leadDevice" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">
+              Модель компьютера или ноутбука *
+            </label>
+            <input
+              id="leadDevice"
+              name="device"
+              type="text"
+              required
+              placeholder="Например: ASUS TUF Gaming A15 или ПК на Ryzen 5"
+              class="w-full px-4 py-3.5 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25 transition"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="leadProblem" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-2">
+            Описание проблемы *
+          </label>
+          <textarea
+            id="leadProblem"
+            name="problem"
+            rows="3"
+            required
+            placeholder="Опишите, что случилось: не включается, греется, тормозит, нужен Windows..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25 transition resize-y"
+          ></textarea>
+        </div>
+
+        <div id="callTimePickerMount"></div>
+
+        <label class="flex items-start gap-2.5 text-xs text-lightSub dark:text-zinc-400 cursor-pointer">
+          <input
+            id="leadPrivacyAgree"
+            type="checkbox"
+            checked
+            class="mt-0.5 w-4 h-4 rounded accent-[#111111] dark:accent-white cursor-pointer"
+          />
+          <span>
+            Я согласен с условиями
+            <a href="#privacy" onclick="openPrivacyModal(); return false;" class="underline underline-offset-2 text-lightText dark:text-zinc-200 font-medium">
+              политики конфиденциальности
+            </a>
+            и обработки персональных данных.
+          </span>
+        </label>
+
+        <div id="leadFormError" class="hidden text-sm font-medium text-red-600 dark:text-red-400 px-3 py-2 rounded-xl bg-red-500/10"></div>
+
+        <div id="leadFormSuccess" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm">
+          <div class="font-bold mb-0.5">Заявка отправлена!</div>
+          <div id="leadFormSuccessDetails" class="text-xs sm:text-sm opacity-90"></div>
+        </div>
+
+        <button
+          id="leadSubmitBtn"
+          type="submit"
+          class="w-full py-4 px-6 rounded-[18px] bg-[#111111] hover:bg-[#222222] dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-[#111111] font-semibold text-[16px] shadow-soft active:scale-[0.99] transition cursor-pointer disabled:opacity-60"
+        >
+          Отправить заявку →
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== ОТЗЫВЫ КЛИЕНТОВ ==================== -->
+    <section id="reviews" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-7">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Отзывы</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">Нам доверяют клиенты</h2>
+        </div>
+        <div class="px-3.5 py-1.5 rounded-full bg-lightPill dark:bg-darkPill text-xs sm:text-sm font-semibold">
+          ★ 4.9 · <span id="reviewsCountLabel">3 отзыва</span>
+        </div>
+      </div>
+
+      <div id="reviewsList" class="space-y-4 mb-8"></div>
+
+      <form id="addReviewForm" class="p-5 sm:p-6 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card space-y-4" novalidate>
+        <div>
+          <h3 class="text-base sm:text-lg font-bold">Оставить отзыв о работе мастера</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="reviewAuthor" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+              Ваше имя *
+            </label>
+            <input
+              id="reviewAuthor"
+              type="text"
+              required
+              placeholder="Дмитрий"
+              class="w-full px-4 py-3 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25"
+            />
+          </div>
+
+          <div>
+            <label for="reviewRating" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+              Оценка
+            </label>
+            <select
+              id="reviewRating"
+              class="w-full px-4 py-3 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25"
+            >
+              <option value="5">★★★★★ -- 5 из 5 (Отлично)</option>
+              <option value="4">★★★★☆ -- 4 из 5 (Хорошо)</option>
+              <option value="3">★★★☆☆ -- 3 из 5 (Нормально)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="reviewDevice" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+            Устройство и услуга
+          </label>
+          <input
+            id="reviewDevice"
+            type="text"
+            placeholder="Например: Lenovo Legion 5 -- чистка и замена термопасты"
+            class="w-full px-4 py-3 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25"
+          />
+        </div>
+
+        <div>
+          <label for="reviewText" class="block text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+            Ваш отзыв *
+          </label>
+          <textarea
+            id="reviewText"
+            rows="3"
+            required
+            placeholder="Расскажите, как быстро приехал мастер и помог ли решить задачу..."
+            class="w-full px-4 py-3 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.07] dark:border-darkBorder text-sm focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25"
+          ></textarea>
+        </div>
+
+        <div id="reviewFormMessage" class="hidden text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl"></div>
+
+        <button
+          id="reviewSubmitBtn"
+          type="submit"
+          class="px-5 py-3 rounded-2xl bg-[#111111] hover:bg-[#222222] dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-[#111111] font-semibold text-sm active:scale-[0.99] transition cursor-pointer disabled:opacity-60"
+        >
+          Отправить отзыв
+        </button>
+      </form>
+    </section>
+
+    <!-- ==================== КОНТАКТЫ И РЕКВИЗИТЫ ==================== -->
+    <section id="contacts" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="mb-7">
+        <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Связь · Санкт-Петербург</span>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">Контакты</h2>
+      </div>
+
+      <div class="p-5 sm:p-7 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-lightBg dark:bg-darkPill flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+                <svg class="w-4 h-4 shrink-0 text-lightText dark:text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+                </svg>
+                <span>Телефон</span>
+              </div>
+              <div class="font-bold text-lightText dark:text-white">8 994 110-23-76</div>
+              <div data-phone-toast class="hidden text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 mt-1">
+                Номер скопирован
+              </div>
+            </div>
+            <a
+              href="tel:+79941102376"
+              data-phone-link="+79941102376"
+              class="w-full py-2 px-3 rounded-xl bg-[#111111] hover:bg-[#222222] dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-[#111111] text-xs font-semibold text-center transition"
+            >
+              Позвонить →
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-lightBg dark:bg-darkPill flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+                <svg class="w-4 h-4 shrink-0 text-lightText dark:text-zinc-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="5" width="18" height="14" rx="2" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+                </svg>
+                <span>Почта</span>
+              </div>
+              <div class="font-bold text-lightText dark:text-white break-all">bytefix.spb@gmail.com</div>
+            </div>
+            <a
+              href="mailto:bytefix.spb@gmail.com"
+              class="w-full py-2 px-3 rounded-xl bg-lightCard hover:bg-zinc-100 dark:bg-darkCard dark:hover:bg-[#1b1b21] border border-black/[0.08] dark:border-darkBorder text-lightText dark:text-white text-xs font-semibold text-center transition"
+            >
+              Написать письмо →
+            </a>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-lightBg dark:bg-darkPill flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400 mb-1.5">
+                <svg class="w-4 h-4 shrink-0 text-lightText dark:text-zinc-200" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+                </svg>
+                <span>Telegram</span>
+              </div>
+              <div class="font-bold text-lightText dark:text-white">@bytefix_spb</div>
+            </div>
+            <a
+              href="https://t.me/bytefix_spb"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full py-2 px-3 rounded-xl bg-[#111111] hover:bg-[#222222] dark:bg-white dark:hover:bg-zinc-100 text-white dark:text-[#111111] text-xs font-semibold text-center transition"
+            >
+              Открыть чат →
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-black/[0.06] dark:border-darkBorder text-xs sm:text-sm text-lightSub dark:text-zinc-400 space-y-1">
+          <div><strong class="text-lightText dark:text-zinc-200">Исполнитель (плательщик НПД):</strong> Серебренников Максим Анатольевич</div>
+          <div><strong class="text-lightText dark:text-zinc-200">ИНН:</strong> 751803369310</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ==================== -->
+    <section id="privacy" class="py-12 border-t border-black/[0.06] dark:border-darkBorder">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-[0.06em] text-lightSub dark:text-zinc-400">Правовая информация</span>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-[-0.02em] mt-1.5">Политика конфиденциальности</h2>
+        </div>
+        <button
+          type="button"
+          onclick="openPrivacyModal()"
+          class="px-4 py-2 rounded-xl bg-lightPill dark:bg-darkPill text-xs font-semibold hover:opacity-85 transition cursor-pointer"
+        >
+          Открыть в окне
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-7 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card space-y-5 text-xs sm:text-sm text-lightSub dark:text-zinc-400 leading-relaxed">
+        <p>
+          Настоящая Политика конфиденциальности (далее -- <strong>Политика</strong>) действует в отношении всей информации, которую сайт <strong>Micro Center</strong> может получить о пользователе во время использования сайта и оформления заявок на выездной ремонт компьютерной техники в Санкт-Петербурге. Оператор персональных данных -- самозанятый (плательщик налога на профессиональный доход) <strong>Серебренников Максим Анатольевич</strong>, ИНН <strong>751803369310</strong>.
+        </p>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">1. Какие данные мы обрабатываем</h3>
+          <p class="mb-1.5">
+            При заполнении форм на сайте и обращении по телефону или в мессенджерах могут обрабатываться следующие сведения:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>имя пользователя или контактное лицо;</li>
+            <li>номер мобильного телефона (и при необходимости адрес электронной почты или аккаунт Telegram);</li>
+            <li>выбранная станция метро и ориентир выезда;</li>
+            <li>модель и конфигурация компьютера, ноутбука или периферийного оборудования;</li>
+            <li>описание неисправности, задач по настройке или апгрейду;</li>
+            <li>выбранные дата и время обратного звонка или визита мастера;</li>
+            <li>текст отзыва и оценка работы (при добровольной публикации отзыва на странице).</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">2. Цели обработки персональных данных</h3>
+          <p class="mb-1.5">
+            Персональные данные обрабатываются исключительно в следующих целях:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li>связь с пользователем в выбранное время для уточнения деталей заявки и согласования выезда по СПб;</li>
+            <li>проведение диагностики, ремонта, настройки программного обеспечения и апгрейда техники;</li>
+            <li>оформление расчётов в рамках режима налога на профессиональный доход (НПД) и предоставление гарантийных обязательств;</li>
+            <li>улучшение качества обслуживания и публикация отзывов клиентов.</li>
+          </ul>
+          <p class="mt-1.5">
+            Данные не используются для навязчивых рекламных рассылок и не продаются третьим лицам.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">3. Правовые основания и передача третьим лицам</h3>
+          <p>
+            Обработка осуществляется с согласия пользователя, выраженного при отправке формы или обращении по контактным каналам, а также для исполнения договора оказания услуг. Передача данных третьим лицам допускается только в случаях, предусмотренных законодательством РФ, либо при технической необходимости (например, защищённая доставка сообщения в мессенджер исполнителя по запросу заявки).
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">4. Бережное отношение к данным на устройстве клиента</h3>
+          <p>
+            В ходе диагностики, переустановки операционной системы или замены накопителей мастер соблюдает конфиденциальность информации, хранящейся на компьютере или ноутбуке клиента. Перед проведением работ, затрагивающих системные разделы или накопители, пользователь предупреждается о необходимости резервного копирования важных файлов.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">5. Сроки хранения и локальные данные браузера</h3>
+          <p>
+            Заявки и переписка по обращению хранятся на срок, необходимый для выполнения работ, гарантийной поддержки и соблюдения требований законодательства. Настройки интерфейса (выбранная светлая или тёмная тема) могут сохраняться локально в <code class="px-1.5 py-0.5 rounded bg-lightPill dark:bg-darkPill text-lightText dark:text-zinc-200">localStorage</code> браузера пользователя, а заявки и отзывы обрабатываются на сервере.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">6. Права пользователя и порядок обращения</h3>
+          <p>
+            Пользователь вправе запросить уточнение своих персональных данных, потребовать их обновления или удаления, а также отозвать согласие на обработку персональных данных. Для этого достаточно направить запрос по контактам ниже:
+          </p>
+          <p class="mt-1.5">
+            Телефон: <a href="tel:+79941102376" data-phone-link="+79941102376" class="underline text-lightText dark:text-zinc-200 font-medium">8 994 110-23-76</a> ·
+            Почта: <a href="mailto:bytefix.spb@gmail.com" class="underline text-lightText dark:text-zinc-200 font-medium">bytefix.spb@gmail.com</a> ·
+            Telegram: <a href="https://t.me/bytefix_spb" target="_blank" rel="noopener noreferrer" class="underline text-lightText dark:text-zinc-200 font-medium">@bytefix_spb</a>.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="font-bold text-lightText dark:text-zinc-200 mb-1.5">7. Изменения Политики</h3>
+          <p>
+            Оператор вправе вносить изменения в настоящую Политику при обновлении процессов работы или требований законодательства. Актуальная редакция всегда доступна на этой странице.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== ФУТЕР ==================== -->
+  <footer class="border-t border-black/[0.06] dark:border-darkBorder py-10 mt-6">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6">
+      <div class="space-y-2">
+        <svg class="h-8 sm:h-9 w-auto text-[#111111] dark:text-white transition-colors duration-200" viewBox="0 0 280 56" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="31" font-family="Inter, Arial Black, sans-serif" font-weight="900" font-size="37" letter-spacing="1.5" transform="scale(1.18, 0.92)">MICRO</text>
+          <text x="2" y="53" font-family="Inter, Arial, sans-serif" font-weight="800" font-size="15.5" letter-spacing="14.2" transform="scale(1.12, 0.96)">CENTER</text>
+        </svg>
+        <p class="text-xs text-lightSub dark:text-zinc-500">
+          Серебренников Максим Анатольевич · ИНН 751803369310 · Санкт-Петербург
+        </p>
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <a href="mailto:bytefix.spb@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lightCard dark:bg-darkCard border border-black/[0.07] dark:border-darkBorder text-xs font-medium hover:opacity-85 transition">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 7l9 6 9-6" />
+            </svg>
+            <span>bytefix.spb@gmail.com</span>
+          </a>
+          <a href="https://t.me/bytefix_spb" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-lightCard dark:bg-darkCard border border-black/[0.07] dark:border-darkBorder text-xs font-medium hover:opacity-85 transition">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+            <span>@bytefix_spb</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="flex flex-col items-start sm:items-end gap-2">
+        <a
+          href="tel:+79941102376"
+          data-phone-link="+79941102376"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-lightCard dark:bg-darkCard border border-black/[0.08] dark:border-darkBorder text-xs sm:text-sm font-semibold hover:bg-lightPill dark:hover:bg-darkPill transition"
+        >
+          <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72 12.84 12.84 0 00.7 2.81 2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45 12.84 12.84 0 002.81.7A2 2 0 0122 16.92z" />
+          </svg>
+          <span>8 994 110-23-76</span>
+        </a>
+        <div data-phone-toast class="hidden text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+          Номер скопирован в буфер обмена
+        </div>
+        <button
+          type="button"
+          onclick="openPrivacyModal()"
+          class="text-xs text-lightSub dark:text-zinc-400 underline underline-offset-4 hover:text-lightText dark:hover:text-white transition cursor-pointer"
+        >
+          Политика конфиденциальности
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== МОДАЛЬНОЕ ОКНО: ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ==================== -->
+  <div id="privacyModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/55 backdrop-blur-sm">
+    <div class="w-full max-w-xl max-h-[88vh] overflow-y-auto rounded-[28px] bg-lightCard dark:bg-darkCard border border-black/[0.08] dark:border-darkBorder p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-lightSub dark:text-zinc-400">Micro Center</span>
+          <h3 class="text-xl font-bold mt-0.5">Политика конфиденциальности</h3>
+        </div>
+        <button
+          type="button"
+          onclick="closePrivacyModal()"
+          aria-label="Закрыть окно"
+          class="w-9 h-9 rounded-full bg-lightPill dark:bg-darkPill flex items-center justify-center hover:opacity-80 transition cursor-pointer"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div class="text-xs sm:text-sm text-lightSub dark:text-zinc-400 leading-relaxed space-y-3.5">
+        <p>
+          Оператор персональных данных: самозанятый (плательщик НПД) <strong>Серебренников Максим Анатольевич</strong>, ИНН <strong>751803369310</strong>.
+        </p>
+        <div>
+          <div class="font-bold text-lightText dark:text-zinc-200 mb-1">Состав данных</div>
+          <p>
+            Имя, номер телефона, станция метро, модель устройства, описание неисправности, выбранные дата и время звонка, а также данные отзыва, если вы решили оставить его на сайте.
+          </p>
+        </div>
+        <div>
+          <div class="font-bold text-lightText dark:text-zinc-200 mb-1">Цели и защита</div>
+          <p>
+            Сведения используются для связи с вами, выезда по СПб, диагностики, ремонта, настройки техники и гарантийного сопровождения. Мы не передаём контакты третьим лицам для рекламных рассылок и бережно относимся к файлам на вашем устройстве.
+          </p>
+        </div>
+        <div>
+          <div class="font-bold text-lightText dark:text-zinc-200 mb-1">Хранение и ваши права</div>
+          <p>
+            Настройки темы в браузере хранятся локально в <code class="px-1.5 py-0.5 rounded bg-lightPill dark:bg-darkPill text-lightText dark:text-zinc-200">localStorage</code> браузера пользователя, а заявки и отзывы сохраняются на сервере. Вы в любой момент можете запросить уточнение или удаление своих данных.
+          </p>
+        </div>
+        <p>
+          Контакты для обращений: <a href="tel:+79941102376" data-phone-link="+79941102376" class="underline text-lightText dark:text-zinc-200">8 994 110-23-76</a>, <a href="mailto:bytefix.spb@gmail.com" class="underline text-lightText dark:text-zinc-200">bytefix.spb@gmail.com</a>, Telegram <a href="https://t.me/bytefix_spb" target="_blank" rel="noopener noreferrer" class="underline text-lightText dark:text-zinc-200">@bytefix_spb</a>.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        onclick="closePrivacyModal()"
+        class="w-full py-3 px-4 rounded-2xl bg-[#111111] dark:bg-white text-white dark:text-[#111111] text-sm font-semibold hover:opacity-90 transition cursor-pointer"
+      >
+        Понятно
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТ ПРИЛОЖЕНИЯ ==================== -->
+  <script>
+    const API_BASE = 'http://193.37.48.14:3000';
+    const THEME_STORAGE_KEY = 'mc_theme_v1';
+
+    const SPB_METRO_STATIONS = [
+      'Автово', 'Адмиралтейская', 'Академическая', 'Балтийская', 'Беговая',
+      'Бухарестская', 'Василеостровская', 'Владимирская', 'Волковская', 'Выборгская',
+      'Горьковская', 'Гражданский проспект', 'Девяткино', 'Достоевская', 'Дунайская',
+      'Елизаровская', 'Звёздная', 'Звенигородская', 'Кировский завод', 'Комендантский проспект',
+      'Крестовский остров', 'Купчино', 'Ладожская', 'Ленинский проспект', 'Лесная',
+      'Лиговский проспект', 'Ломоносовская', 'Маяковская', 'Московская', 'Московские ворота',
+      'Нарвская', 'Невский проспект', 'Новочеркасская', 'Обводный канал', 'Обухово',
+      'Озерки', 'Парк Победы', 'Парнас', 'Петроградская', 'Пионерская',
+      'Площадь Александра Невского', 'Площадь Восстания', 'Площадь Ленина', 'Площадь Мужества',
+      'Политехническая', 'Приморская', 'Пролетарская', 'Проспект Большевиков',
+      'Проспект Ветеранов', 'Проспект Просвещения', 'Пушкинская', 'Рыбацкое',
+      'Садовая', 'Сенная площадь', 'Спасская', 'Спортивная', 'Старая Деревня',
+      'Технологический институт', 'Удельная', 'Улица Дыбенко', 'Фрунзенская',
+      'Чёрная речка', 'Чернышевская', 'Чкаловская', 'Шушары', 'Электросила', 'Яхтенная'
+    ];
+
+    const metroDatalist = document.getElementById('spbMetroList');
+    if (metroDatalist) {
+      metroDatalist.innerHTML = SPB_METRO_STATIONS.map((st) => `<option value="м. ${st}"></option>`).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function applyTheme(theme) {
+      const root = document.documentElement;
+      const moonIcon = document.getElementById('moonIcon');
+      const sunIcon = document.getElementById('sunIcon');
+
+      if (theme === 'dark') {
+        root.classList.add('dark');
+        if (moonIcon) moonIcon.classList.add('hidden');
+        if (sunIcon) sunIcon.classList.remove('hidden');
+      } else {
+        root.classList.remove('dark');
+        if (moonIcon) moonIcon.classList.remove('hidden');
+        if (sunIcon) sunIcon.classList.add('hidden');
+      }
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+      } catch (err) {}
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.contains('dark');
+      applyTheme(isDark ? 'light' : 'dark');
+    }
+
+    function toggleNavMenu() {
+      const navMenuPanel = document.getElementById('navMenuPanel');
+      const burgerIcon = document.getElementById('burgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      if (!navMenuPanel) return;
+
+      const willOpen = navMenuPanel.classList.contains('hidden');
+      navMenuPanel.classList.toggle('hidden', !willOpen);
+      if (burgerIcon) burgerIcon.classList.toggle('hidden', willOpen);
+      if (closeMenuIcon) closeMenuIcon.classList.toggle('hidden', !willOpen);
+      if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', String(willOpen));
+    }
+
+    function closeNavMenu() {
+      const navMenuPanel = document.getElementById('navMenuPanel');
+      const burgerIcon = document.getElementById('burgerIcon');
+      const closeMenuIcon = document.getElementById('closeMenuIcon');
+      const menuToggleBtn = document.getElementById('menuToggleBtn');
+      if (!navMenuPanel) return;
+
+      navMenuPanel.classList.add('hidden');
+      if (burgerIcon) burgerIcon.classList.remove('hidden');
+      if (closeMenuIcon) closeMenuIcon.classList.add('hidden');
+      if (menuToggleBtn) menuToggleBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    function openPrivacyModal() {
+      const modal = document.getElementById('privacyModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePrivacyModal() {
+      const modal = document.getElementById('privacyModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    try {
+      const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+      applyTheme(savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : 'light');
+    } catch (err) {
+      applyTheme('light');
+    }
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('#themeToggleBtn')) {
+        e.preventDefault();
+        toggleTheme();
+        return;
+      }
+
+      if (e.target.closest('#menuToggleBtn')) {
+        e.preventDefault();
+        toggleNavMenu();
+        return;
+      }
+
+      if (e.target.closest('.nav-link')) {
+        closeNavMenu();
+        return;
+      }
+
+      const privacyModal = document.getElementById('privacyModal');
+      if (privacyModal && e.target === privacyModal) {
+        closePrivacyModal();
+        return;
+      }
+
+      const phoneLink = e.target.closest('[data-phone-link]');
+      if (phoneLink) {
+        const rawPhone = phoneLink.getAttribute('data-phone-link') || '+79941102376';
+        copyToClipboard(rawPhone);
+
+        const wrap = phoneLink.closest('section, footer, div');
+        const toast = wrap ? wrap.querySelector('[data-phone-toast]') : null;
+        if (toast) {
+          toast.classList.remove('hidden');
+          clearTimeout(toast._hideTimer);
+          toast._hideTimer = setTimeout(() => toast.classList.add('hidden'), 2200);
+        }
+      }
+    });
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {}
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // МАСКА ТЕЛЕФОНА
+    // =========================================================================
+    const leadPhoneInput = document.getElementById('leadPhone');
+    leadPhoneInput.addEventListener('input', () => {
+      let digits = leadPhoneInput.value.replace(/\D/g, '');
+      if (!digits) {
+        leadPhoneInput.value = '';
+        return;
+      }
+      if (digits[0] === '8') {
+        digits = '7' + digits.slice(1);
+      } else if (digits[0] !== '7') {
+        digits = '7' + digits;
+      }
+      digits = digits.slice(0, 11);
+
+      let formatted = '+7';
+      if (digits.length > 1) formatted += ' (' + digits.slice(1, 4);
+      if (digits.length >= 4) formatted += ')';
+      if (digits.length > 4) formatted += ' ' + digits.slice(4, 7);
+      if (digits.length > 7) formatted += '-' + digits.slice(7, 9);
+      if (digits.length > 9) formatted += '-' + digits.slice(9, 11);
+
+      leadPhoneInput.value = formatted;
+    });
+
+    // =========================================================================
+    // БЛОК «КОГДА ВАМ ЛУЧШЕ ПОЗВОНИТЬ?»
+    // =========================================================================
+    const TIME_SLOTS = ['Как можно скорее', '10:00', '12:00', '14:00', '16:00', '18:00', '20:00'];
+    const QUICK_CUSTOM_HINTS = ['15:30', '17:00', '19:30', 'После 18:00'];
+    const MONTH_NAMES_GEN = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+    const MONTH_NAMES_FULL = ['Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь', 'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'];
+    const WEEKDAY_MON_FIRST = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+
+    function toIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function parseIsoDate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function getShortDayLabel(dateObj) {
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+      const target = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      const diff = Math.round((target - today) / 86400000);
+      if (diff === 0) return 'Сегодня';
+      if (diff === 1) return 'Завтра';
+      return `${dateObj.getDate()} ${MONTH_NAMES_GEN[dateObj.getMonth()]}`;
+    }
+
+    class CallTimePicker {
+      constructor(containerId) {
+        this.container = document.getElementById(containerId);
+        this.reset();
+      }
+
+      reset() {
+        const now = new Date();
+        this.selectedDate = toIsoDate(now);
+        this.viewYear = now.getFullYear();
+        this.viewMonth = now.getMonth();
+        this.selectedSlot = 'Как можно скорее';
+        this.customTime = '';
+        this.customMode = false;
+        this.calendarOpen = false;
+        this.render();
+      }
+
+      getSummary() {
+        const dObj = parseIsoDate(this.selectedDate);
+        const dayStr = getShortDayLabel(dObj);
+        const typed = this.customTime.trim();
+        const timeStr = this.customMode && typed ? typed : this.selectedSlot;
+        return `${dayStr} · ${timeStr}`;
+      }
+
+      render() {
+        if (!this.container) return;
+
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const selectedObj = parseIsoDate(this.selectedDate);
+        const dateChipText = getShortDayLabel(selectedObj);
+
+        let calendarHtml = '';
+        if (this.calendarOpen) {
+          const firstOfMonth = new Date(this.viewYear, this.viewMonth, 1);
+          const daysInMonth = new Date(this.viewYear, this.viewMonth + 1, 0).getDate();
+          const startWeekday = (firstOfMonth.getDay() + 6) % 7;
+
+          const cells = [];
+          for (let i = 0; i < startWeekday; i++) {
+            cells.push('<div class="h-8"></div>');
+          }
+
+          for (let day = 1; day <= daysInMonth; day++) {
+            const cellDate = new Date(this.viewYear, this.viewMonth, day);
+            cellDate.setHours(0, 0, 0, 0);
+            const iso = toIsoDate(cellDate);
+            const isPast = cellDate < today;
+            const isSelected = iso === this.selectedDate;
+
+            cells.push(`
+              <button
+                type="button"
+                ${isPast ? 'disabled' : `data-call-date="${iso}"`}
+                class="h-8 rounded-full text-xs font-semibold flex items-center justify-center transition ${
+                  isPast
+                    ? 'text-zinc-300 dark:text-zinc-700 cursor-not-allowed'
+                    : isSelected
+                    ? 'bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-bold cursor-pointer'
+                    : 'hover:bg-lightPill dark:hover:bg-darkPill text-lightText dark:text-zinc-100 cursor-pointer'
+                }"
+              >
+                ${day}
+              </button>
+            `);
+          }
+
+          calendarHtml = `
+            <div class="p-3.5 rounded-[22px] bg-lightCard dark:bg-darkCard border border-black/[0.07] dark:border-darkBorder space-y-2.5">
+              <div class="flex items-center justify-between">
+                <button type="button" data-call-nav="prev" aria-label="Предыдущий месяц" class="w-8 h-8 rounded-full bg-lightBg dark:bg-darkPill flex items-center justify-center text-sm font-bold hover:opacity-80 cursor-pointer">‹</button>
+                <span class="text-xs sm:text-sm font-bold">${MONTH_NAMES_FULL[this.viewMonth]} ${this.viewYear}</span>
+                <button type="button" data-call-nav="next" aria-label="Следующий месяц" class="w-8 h-8 rounded-full bg-lightBg dark:bg-darkPill flex items-center justify-center text-sm font-bold hover:opacity-80 cursor-pointer">›</button>
+              </div>
+              <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-semibold text-lightSub dark:text-zinc-400">
+                ${WEEKDAY_MON_FIRST.map((w) => `<div>${w}</div>`).join('')}
+              </div>
+              <div class="grid grid-cols-7 gap-1">
+                ${cells.join('')}
+              </div>
+            </div>
+          `;
+        }
+
+        const timeButtonsHtml = TIME_SLOTS.map((slot) => {
+          const active = !this.customMode && this.selectedSlot === slot;
+          return `
+            <button
+              type="button"
+              data-call-slot="${slot}"
+              class="px-3.5 py-2 rounded-2xl text-xs font-semibold border transition active:scale-95 cursor-pointer ${
+                active
+                  ? 'bg-[#111111] text-white border-[#111111] dark:bg-white dark:text-[#111111] dark:border-white'
+                  : 'bg-lightCard dark:bg-darkCard text-lightText dark:text-zinc-200 border-black/[0.06] dark:border-darkBorder hover:border-black/25 dark:hover:border-white/25'
+              }"
+            >
+              ${slot}
+            </button>
+          `;
+        }).join('');
+
+        const customBtnLabel = this.customMode && this.customTime.trim()
+          ? this.customTime.trim()
+          : 'Своё время';
+
+        let customInputHtml = '';
+        if (this.customMode) {
+          const hintsHtml = QUICK_CUSTOM_HINTS.map((hint) => {
+            const isSame = this.customTime.trim().toLowerCase() === hint.toLowerCase();
+            return `
+              <button
+                type="button"
+                data-custom-hint="${hint}"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-semibold border transition cursor-pointer ${
+                  isSame
+                    ? 'bg-[#111111] text-white border-[#111111] dark:bg-white dark:text-[#111111] dark:border-white'
+                    : 'bg-lightBg dark:bg-darkPill text-lightSub dark:text-zinc-300 border-black/[0.06] dark:border-darkBorder hover:text-lightText dark:hover:text-white'
+                }"
+              >
+                ${hint}
+              </button>
+            `;
+          }).join('');
+
+          customInputHtml = `
+            <div class="p-3.5 rounded-[22px] bg-lightCard dark:bg-darkCard border border-black/[0.07] dark:border-darkBorder space-y-2.5">
+              <div class="flex items-center gap-2">
+                <input
+                  type="text"
+                  data-custom-time-input
+                  value="${escapeHtml(this.customTime)}"
+                  placeholder="Напишите время, например: 15:30 или после 19:00"
+                  aria-label="Введите удобное время звонка с клавиатуры"
+                  class="w-full px-3.5 py-2.5 rounded-2xl bg-lightBg dark:bg-darkPill border border-black/[0.08] dark:border-darkBorder text-xs sm:text-sm font-medium text-lightText dark:text-white placeholder:text-lightSub/70 dark:placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-black/20 dark:focus:ring-white/25"
+                />
+                <button
+                  type="button"
+                  data-custom-clear
+                  aria-label="Сбросить своё время"
+                  class="px-3 py-2.5 rounded-2xl bg-lightBg dark:bg-darkPill text-xs font-semibold text-lightSub dark:text-zinc-400 hover:text-lightText dark:hover:text-white transition shrink-0 cursor-pointer"
+                >
+                  ✕
+                </button>
+              </div>
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${hintsHtml}
+              </div>
+            </div>
+          `;
+        }
+
+        this.container.innerHTML = `
+          <div class="p-5 rounded-[28px] bg-lightBg/75 dark:bg-darkBg/60 border border-black/[0.06] dark:border-darkBorder space-y-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-lightText dark:text-white">Когда вам лучше позвонить?</span>
+              <button
+                type="button"
+                data-call-toggle-calendar
+                aria-expanded="${this.calendarOpen}"
+                class="px-3.5 py-1.5 rounded-full bg-lightCard dark:bg-darkCard border border-black/[0.08] dark:border-darkBorder text-xs font-semibold inline-flex items-center gap-1.5 hover:opacity-85 active:scale-95 transition cursor-pointer"
+              >
+                <svg class="w-4 h-4 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+                <span>${dateChipText}</span>
+              </button>
+            </div>
+
+            ${calendarHtml}
+
+            <div class="flex flex-wrap items-center gap-2 pt-0.5">
+              ${timeButtonsHtml}
+              <button
+                type="button"
+                data-call-toggle-custom
+                aria-expanded="${this.customMode}"
+                class="px-3.5 py-2 rounded-2xl text-xs font-semibold border transition active:scale-95 inline-flex items-center gap-1.5 cursor-pointer ${
+                  this.customMode
+                    ? 'bg-[#111111] text-white border-[#111111] dark:bg-white dark:text-[#111111] dark:border-white'
+                    : 'bg-lightCard dark:bg-darkCard text-lightText dark:text-zinc-200 border-black/[0.08] dark:border-darkBorder hover:border-black/25 dark:hover:border-white/25'
+                }"
+              >
+                <svg class="w-3.5 h-3.5 shrink-0 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 20h9" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 3.5a2.121 2.121 0 113 3L7 19l-4 1 1-4L16.5 3.5z" />
+                </svg>
+                <span>${escapeHtml(customBtnLabel)}</span>
+              </button>
+            </div>
+
+            ${customInputHtml}
+          </div>
+        `;
+
+        this.bindEvents();
+      }
+
+      bindEvents() {
+        const toggleBtn = this.container.querySelector('[data-call-toggle-calendar]');
+        if (toggleBtn) {
+          toggleBtn.addEventListener('click', () => {
+            this.calendarOpen = !this.calendarOpen;
+            this.render();
+          });
+        }
+
+        this.container.querySelectorAll('[data-call-date]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.selectedDate = btn.getAttribute('data-call-date');
+            const dObj = parseIsoDate(this.selectedDate);
+            this.viewYear = dObj.getFullYear();
+            this.viewMonth = dObj.getMonth();
+            this.calendarOpen = false;
+            this.render();
+          });
+        });
+
+        const prevBtn = this.container.querySelector('[data-call-nav="prev"]');
+        if (prevBtn) {
+          prevBtn.addEventListener('click', () => {
+            this.viewMonth -= 1;
+            if (this.viewMonth < 0) {
+              this.viewMonth = 11;
+              this.viewYear -= 1;
+            }
+            this.render();
+          });
+        }
+
+        const nextBtn = this.container.querySelector('[data-call-nav="next"]');
+        if (nextBtn) {
+          nextBtn.addEventListener('click', () => {
+            this.viewMonth += 1;
+            if (this.viewMonth > 11) {
+              this.viewMonth = 0;
+              this.viewYear += 1;
+            }
+            this.render();
+          });
+        }
+
+        this.container.querySelectorAll('[data-call-slot]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.customMode = false;
+            this.customTime = '';
+            this.selectedSlot = btn.getAttribute('data-call-slot');
+            this.render();
+          });
+        });
+
+        const toggleCustomBtn = this.container.querySelector('[data-call-toggle-custom]');
+        if (toggleCustomBtn) {
+          toggleCustomBtn.addEventListener('click', () => {
+            this.customMode = !this.customMode;
+            if (this.customMode) {
+              this.calendarOpen = false;
+              this.render();
+              const input = this.container.querySelector('[data-custom-time-input]');
+              if (input) input.focus();
+            } else {
+              this.customTime = '';
+              this.render();
+            }
+          });
+        }
+
+        const customInput = this.container.querySelector('[data-custom-time-input]');
+        if (customInput) {
+          customInput.addEventListener('input', (e) => {
+            this.customTime = e.target.value;
+          });
+          customInput.addEventListener('blur', () => {
+            this.render();
+          });
+        }
+
+        this.container.querySelectorAll('[data-custom-hint]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            this.customTime = btn.getAttribute('data-custom-hint');
+            this.render();
+            const input = this.container.querySelector('[data-custom-time-input]');
+            if (input) input.focus();
+          });
+        });
+
+        const clearBtn = this.container.querySelector('[data-custom-clear]');
+        if (clearBtn) {
+          clearBtn.addEventListener('click', () => {
+            this.customTime = '';
+            this.customMode = false;
+            this.render();
+          });
+        }
+      }
+    }
+
+    const callTimePicker = new CallTimePicker('callTimePickerMount');
+
+    // =========================================================================
+    // ОТПРАВКА ЗАЯВКИ НА СЕРВЕР -> TELEGRAM-БОТ
+    // =========================================================================
+    async function sendLeadToApi(payload) {
+      const res = await fetch(`${API_BASE}/api/leads`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        throw new Error(data.error || 'Не удалось отправить заявку');
+      }
+      return data;
+    }
+
+    document.getElementById('repairLeadForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('leadName').value.trim();
+      const phone = document.getElementById('leadPhone').value.trim();
+      const metro = document.getElementById('leadMetro').value.trim();
+      const device = document.getElementById('leadDevice').value.trim();
+      const problem = document.getElementById('leadProblem').value.trim();
+      const agreed = document.getElementById('leadPrivacyAgree').checked;
+      const callTime = callTimePicker.getSummary();
+
+      const submitBtn = document.getElementById('leadSubmitBtn');
+      const errEl = document.getElementById('leadFormError');
+      const okEl = document.getElementById('leadFormSuccess');
+      const okDetails = document.getElementById('leadFormSuccessDetails');
+
+      errEl.classList.add('hidden');
+      okEl.classList.add('hidden');
+
+      if (!name || phone.replace(/\D/g, '').length < 10 || !metro || !device || !problem) {
+        errEl.textContent = 'Пожалуйста, заполните имя, телефон, станцию метро, модель устройства и описание проблемы.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      if (!agreed) {
+        errEl.textContent = 'Подтвердите согласие с политикой конфиденциальности.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const prevBtnText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправляем...';
+
+      try {
+        const apiRes = await sendLeadToApi({
+          name,
+          phone,
+          metro,
+          device,
+          problem,
+          callTime,
+          privacyAgreed: agreed,
+        });
+
+        const numPart = apiRes.shortCode ? ` #${apiRes.shortCode}` : '';
+        okDetails.textContent = `${name}, заявка${numPart} по «${device}» (${metro}) принята и отправлена мастеру. Позвоним: ${callTime}.`;
+        okEl.classList.remove('hidden');
+        e.target.reset();
+        document.getElementById('leadPrivacyAgree').checked = true;
+        callTimePicker.reset();
+      } catch (err) {
+        errEl.textContent = `Ошибка отправки: ${err.message || 'проверьте соединение с сервером'}`;
+        errEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevBtnText;
+      }
+    });
+
+    // =========================================================================
+    // ОТЗЫВЫ КЛИЕНТОВ (API + МОДЕРАЦИЯ В TELEGRAM)
+    // =========================================================================
+    const DEFAULT_REVIEWS = [
+      {
+        id: 'rev_1',
+        author: 'Артём Соколов',
+        rating: 5,
+        device: 'Acer Nitro 5 · Чистка и термопаста',
+        text: 'Ноутбук грелся до 95° и выключался в играх. Мастер приехал в выбранное время, почистил систему охлаждения, заменил термопасту и показал температуры под нагрузкой.',
+        date: '2 дня назад',
+      },
+      {
+        id: 'rev_2',
+        author: 'Екатерина Морозова',
+        rating: 5,
+        device: 'HP Pavilion · Установка Windows 11',
+        text: 'Система зависала после обновления. Специалист приехал домой, бережно перенёс фотографии и документы, установил чистую Windows и нужные программы.',
+        date: '5 дней назад',
+      },
+      {
+        id: 'rev_3',
+        author: 'Илья Волков',
+        rating: 5,
+        device: 'Домашний ПК · Установка NVMe SSD',
+        text: 'Быстро и по делу. Поставили SSD, клонировали систему -- компьютер стал загружаться за 8 секунд вместо полутора минут.',
+        date: '1 неделю назад',
+      },
+    ];
+
+    function renderReviewsList(reviews) {
+      const listEl = document.getElementById('reviewsList');
+      const countLabel = document.getElementById('reviewsCountLabel');
+
+      const list = Array.isArray(reviews) ? reviews : DEFAULT_REVIEWS;
+      const n = list.length;
+      const word = n % 10 === 1 && n % 100 !== 11
+        ? 'отзыв'
+        : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 10 || n % 100 >= 20)
+        ? 'отзыва'
+        : 'отзывов';
+      countLabel.textContent = `${n} ${word}`;
+
+      if (!list.length) {
+        listEl.innerHTML = '<div class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder text-sm text-lightSub dark:text-zinc-400">Опубликованных отзывов пока нет.</div>';
+        return;
+      }
+
+      listEl.innerHTML = list.map((rev) => {
+        const rating = Math.min(5, Math.max(1, Number(rev.rating) || 5));
+        const stars = '★'.repeat(rating) + '☆'.repeat(5 - rating);
+        return `
+          <article class="p-5 rounded-3xl bg-lightCard dark:bg-darkCard border border-black/[0.05] dark:border-darkBorder shadow-card space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-sm sm:text-base">${escapeHtml(rev.author)}</div>
+                ${rev.device ? `<div class="text-xs text-lightSub dark:text-zinc-400">${escapeHtml(rev.device)}</div>` : ''}
+              </div>
+              <div class="text-right">
+                <div class="text-xs sm:text-sm tracking-tight text-amber-500">${stars}</div>
+                <div class="text-[11px] text-lightSub dark:text-zinc-500">${escapeHtml(rev.date || '')}</div>
+              </div>
+            </div>
+            <p class="text-sm text-lightText/90 dark:text-zinc-300 leading-relaxed">${escapeHtml(rev.text)}</p>
+          </article>
+        `;
+      }).join('');
+    }
+
+    async function loadReviewsFromApi() {
+      try {
+        const res = await fetch(`${API_BASE}/api/reviews`);
+        const data = await res.json();
+        if (res.ok && data.ok && Array.isArray(data.reviews)) {
+          renderReviewsList(data.reviews);
+          return;
+        }
+      } catch (err) {}
+      renderReviewsList(DEFAULT_REVIEWS);
+    }
+
+    document.getElementById('addReviewForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const author = document.getElementById('reviewAuthor').value.trim();
+      const rating = Number(document.getElementById('reviewRating').value) || 5;
+      const device = document.getElementById('reviewDevice').value.trim();
+      const text = document.getElementById('reviewText').value.trim();
+      const submitBtn = document.getElementById('reviewSubmitBtn');
+      const msgEl = document.getElementById('reviewFormMessage');
+
+      if (!author || !text) {
+        msgEl.textContent = 'Пожалуйста, укажите ваше имя и текст отзыва.';
+        msgEl.className = 'text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400';
+        msgEl.classList.remove('hidden');
+        return;
+      }
+
+      submitBtn.disabled = true;
+      const prevBtnText = submitBtn.textContent;
+      submitBtn.textContent = 'Отправляем...';
+
+      try {
+        const res = await fetch(`${API_BASE}/api/reviews`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ author, rating, device, text }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Не удалось отправить отзыв');
+        }
+
+        e.target.reset();
+        msgEl.textContent = 'Спасибо! Отзыв отправлен на проверку и появится на странице после модерации.';
+        msgEl.className = 'text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl bg-emerald-500/10 text-emerald-700 dark:text-emerald-300';
+        msgEl.classList.remove('hidden');
+      } catch (err) {
+        msgEl.textContent = `Ошибка: ${err.message || 'не удалось отправить отзыв'}`;
+        msgEl.className = 'text-xs sm:text-sm font-medium px-3.5 py-2.5 rounded-xl bg-red-500/10 text-red-600 dark:text-red-400';
+        msgEl.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = prevBtnText;
+      }
+    });
+
+    loadReviewsFromApi();
+  </script>
+</body>
+</html>
